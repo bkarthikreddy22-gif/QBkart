@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — QB KART</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #255649;
+    --white: #f5f5f0;
+    --light-gray: #01010100;
+    --gray: rgba(245,245,240,0.4);
+    --accent: #f5f5f0;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #000;
+    z-index: 1000;
+  }
+  nav { 
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 60px;
+    background: transparent;
+    backdrop-filter: blur(5px);
+    background-color: #0a0a0a;
+  
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 85px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links {  
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* Hero */
+  .hero {
+    padding-top: 90px;
+  }
+
+  /* Page Header */
+  .page-header { padding: 200px 60px 120px; position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .page-header-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 80% at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 70%); }
+  .page-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gray); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(80px, 12vw, 180px); line-height: 0.88; opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards; }
+  .page-title .outline { -webkit-text-stroke: 1px var(--white); color: transparent; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gray); margin-bottom: 80px; display: flex; align-items: center; gap: 20px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+
+  /* Services List */
+  .services-section { padding: 120px 60px; }
+  .service-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 60px;
+    padding: 64px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    transition: padding-left 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .service-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: rgba(255,255,255,0.03);
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .service-row:hover::before { width: 100%; }
+  .service-row:hover { padding-left: 24px; }
+
+  .service-num { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.3em; color: var(--gray); padding-top: 8px; position: relative; z-index: 1; }
+  .service-main { position: relative; z-index: 1; }
+  .service-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 72px); letter-spacing: 0.02em; line-height: 1; margin-bottom: 20px; }
+  .service-desc { font-size: 15px; line-height: 1.8; color: rgba(245,245,240,0.5); max-width: 600px; margin-bottom: 24px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .service-tag { padding: 6px 14px; border: 1px solid rgba(255,255,255,0.15); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
+  .service-icon { font-family: 'Bebas Neue', sans-serif; font-size: 100px; color: rgba(255,255,255,0.04); line-height: 1; position: relative; z-index: 1; transition: color 0.4s; }
+  .service-row:hover .service-icon { color: rgba(255,255,255,0.08); }
+
+  /* Process */
+  .process-section { padding: 120px 60px; background: var(--white); color: var(--black); }
+  .process-section .section-label { color: #666; }
+  .process-section .section-label::after { background: rgba(0,0,0,0.1); }
+  .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  .process-grid::before { content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 1px; background: rgba(0,0,0,0.15); }
+  .process-step { padding: 24px 32px 48px; position: relative; }
+  .process-dot { width: 64px; height: 64px; background: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 32px; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--white); position: relative; z-index: 1; }
+  .process-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.05em; color: var(--black); margin-bottom: 12px; }
+  .process-desc { font-size: 13px; line-height: 1.7; color: #666; }
+
+  /* Portfolio */
+  .portfolio-section { padding: 120px 60px; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: rgba(255,255,255,0.06); margin-top: 0; }
+  .portfolio-card { background: var(--black); position: relative; overflow: hidden; aspect-ratio: 16/10; display: flex; align-items: flex-end; padding: 48px; }
+  .portfolio-card-bg {
+    position: absolute; inset: 0;
+    background: #111;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .portfolio-card:hover .portfolio-card-bg { transform: scale(1.05); }
+  .portfolio-card-pattern {
+    position: absolute; inset: 0;
+    opacity: 0.4;
+  }
+  .portfolio-card:nth-child(1) .portfolio-card-pattern { background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 0, transparent 50%) 0 0 / 20px 20px; }
+  .portfolio-card:nth-child(2) .portfolio-card-pattern { background: radial-gradient(circle at 60% 40%, rgba(255,255,255,0.06) 0%, transparent 60%); }
+  .portfolio-card:nth-child(3) .portfolio-card-pattern { background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%); }
+  .portfolio-card:nth-child(4) .portfolio-card-pattern { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 0, transparent 40px); }
+  .portfolio-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%); }
+  .portfolio-content { position: relative; z-index: 2; }
+  .portfolio-category { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray); margin-bottom: 12px; }
+  .portfolio-name { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .portfolio-result { font-size: 13px; color: rgba(245,245,240,0.6); }
+  .portfolio-arrow { position: absolute; top: 40px; right: 40px; z-index: 2; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--white); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; }
+  .portfolio-card:hover .portfolio-arrow { opacity: 1; transform: translateY(0); }
+
+  /* CTA */
+  .services-cta { padding: 140px 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+  .services-cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px, 8vw, 120px); line-height: 0.9; margin-bottom: 40px; }
+  .services-cta p { font-size: 16px; color: rgba(245,245,240,0.5); max-width: 460px; margin: 0 auto 48px; line-height: 1.7; }
+  .btn-primary { display: inline-block; padding: 18px 48px; border: 1px solid var(--white); color: var(--black); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: background 0.3s, color 0.3s; }
+  .btn-primary:hover { background: transparent; color: var(--white); }
+
+  footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.15em; }
+  .footer-links { display: flex; gap: 40px; list-style: none; }
+  .footer-links a { color: var(--gray); text-decoration: none; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gray); }
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="nav-logo">QB KART</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li id="auth-area">
+      <a href="login.html">Login</a>
+    </li>
+  </ul>
+</nav>
+</header>
+
+<section class="page-header">
+  <div class="page-header-bg"></div>
+  <p class="page-tag">// What We Do</p>
+  <h1 class="page-title">
+    SERVICES<br>
+    <span class="outline">&amp; WORK</span>
+  </h1>
+</section>
+
+<section class="services-section">
+  <p class="section-label">Our Expertise</p>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">WEB DEVELOPMENT</h3>
+      <p class="service-desc">Full-cycle software development from discovery to deployment. We architect systems that scale, perform, and endure. Frontend, backend, APIs, and databases — we handle the full stack.</p>
+      <div class="service-tags">
+        <span class="service-tag">React / Next.js</span>
+        <span class="service-tag">Node.js</span>
+        <span class="service-tag">Python</span>
+        <span class="service-tag">PostgreSQL</span>
+        <span class="service-tag">Microservices</span>
+      </div>
+    </div>
+    <div class="service-icon">WEB</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">WEB DESINGING</h3>
+      <p class="service-desc">Expert web desing powered by clean code and scalable cloud architecture—engineered for the demands of modern business</p>
+      <div class="service-tags">
+        <span class="service-tag">TensorFlow</span>
+        <span class="service-tag">PyTorch</span>
+        <span class="service-tag">OpenAI API</span>
+        <span class="service-tag">NLP</span>
+        <span class="service-tag">MLOps</span>
+      </div>
+    </div>
+    <div class="service-icon">DESIGN</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">GRAPHIC DESIGNING</h3>
+      <p class="service-desc">Transforming brand visions into compelling visual identities. We combine strategic design with artistic precision to create logos, brand guidelines, and assets that resonate with your target audience and stand the test of time.</p>
+      <div class="service-tags">
+        <span class="service-tag">AWS</span>
+        <span class="service-tag">Google Cloud</span>
+        <span class="service-tag">Kubernetes</span>
+        <span class="service-tag">Terraform</span>
+        <span class="service-tag">Docker</span>
+      </div>
+    </div>
+    <div class="service-icon">GRAPHIC</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">UI/UX Design</h3>
+      <p class="service-desc">Designing intuitive, user-centered interfaces that turn complex digital interactions into seamless, high-engagement experiences.</p>
+      <div class="service-tags">
+        <span class="service-tag">Figma</span>
+        <span class="service-tag">Design Systems</span>
+        <span class="service-tag">Prototyping</span>
+        <span class="service-tag">User Research</span>
+      </div>
+    </div>
+    <div class="service-icon">UX</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">MOBILE APP DEVELOPMENT</h3>
+      <p class="service-desc">iOS and Android development featuring high-performance code, intuitive UI/UX, and scalable backends for a seamless mobile experience.</p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC 2</span>
+        <span class="service-tag">VAPT</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="service-icon">APP</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">CRM DEVELOPMENT</h3>
+      <p class="service-desc">Custom CRM solutions designed to automate workflows, centralize customer data, and drive smarter business decisions.</p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC 2</span>
+        <span class="service-tag">VAPT</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="service-icon">CRM</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">ERP IMPLEMENTATION</h3>
+      <p class="service-desc">Streamline your entire business with custom ERP implementations that unify finance, operations, and human resources into a single, powerful source of truth.</p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC 2</span>
+        <span class="service-tag">VAPT</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="service-icon">ERP</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">IOT</h3>
+      <p class="service-desc">Building smart, interconnected ecosystems that bridge the gap between physical hardware and digital intelligence for real-time operational control.</p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC 2</span>
+        <span class="service-tag">VAPT</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="service-icon">IOT</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">Testing SERVICES</h3>
+      <p class="service-desc">Accelerate your release cycles with comprehensive QA testing, delivering robust, bug-free software that performs under any workload<p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC 2</span>
+        <span class="service-tag">VAPT</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="service-icon">QA</div>
+  </div>
+
+  <div class="service-row">
+    <span class="service-num"></span>
+    <div class="service-main">
+      <h3 class="service-title">VIDEO EDITING</h3>
+      <p class="service-desc">Dynamic video post-production designed to capture attention and boost engagement across social, web, and broadcast platforms.</p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC 2</span>
+        <span class="service-tag">VAPT</span>
+        <span class="service-tag">ISO 27001</span>
+        <span class="service-tag">Zero Trust</span>
+      </div>
+    </div>
+    <div class="service-icon">VFX</div>
+  </div>
+</section>
+
+<section class="process-section">
+  <p class="section-label">How We Work</p>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="process-dot">1</div>
+      <h4 class="process-title">Discovery</h4>
+      <p class="process-desc">We immerse in your business, users, and goals before writing a single line of code.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">2</div>
+      <h4 class="process-title">Strategy</h4>
+      <p class="process-desc">Architecture decisions, technology choices, and a clear roadmap you can hold us to.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">3</div>
+      <h4 class="process-title">Build</h4>
+      <p class="process-desc">Agile sprints with weekly demos. You're always in the loop, never in the dark.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">4</div>
+      <h4 class="process-title">Launch</h4>
+      <p class="process-desc">Thorough QA, staging environments, and a deployment plan with zero surprises.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">5</div>
+      <h4 class="process-title">Support</h4>
+      <p class="process-desc">Post-launch monitoring, maintenance, and continuous improvement. We stay in your corner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-section">
+  <p class="section-label">Our Products</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"></div>
+      <div class="portfolio-card-pattern"></div>
+      <div class="portfolio-overlay"></div>
+      <div class="portfolio-arrow">↗</div>
+      <div class="portfolio-content">
+        <p class="portfolio-category">Fintech / Product Engineering</p>
+        <h3 class="portfolio-name">PayFlow Platform</h3>
+        <p class="portfolio-result">Reduced transaction processing time by 70%</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"></div>
+      <div class="portfolio-card-pattern"></div>
+      <div class="portfolio-overlay"></div>
+      <div class="portfolio-arrow">↗</div>
+      <div class="portfolio-content">
+        <p class="portfolio-category">Healthcare / AI & ML</p>
+        <h3 class="portfolio-name">MediScan AI</h3>
+        <p class="portfolio-result">94% accuracy in anomaly detection</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"></div>
+      <div class="portfolio-card-pattern"></div>
+      <div class="portfolio-overlay"></div>
+      <div class="portfolio-arrow">↗</div>
+      <div class="portfolio-content">
+        <p class="portfolio-category">Logistics / Cloud Architecture</p>
+        <h3 class="portfolio-name">TrackChain</h3>
+        <p class="portfolio-result">Scaled to 10M+ events per day</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg"></div>
+      <div class="portfolio-card-pattern"></div>
+      <div class="portfolio-overlay"></div>
+      <div class="portfolio-arrow">↗</div>
+      <div class="portfolio-content">
+        <p class="portfolio-category">EdTech / UI/UX Design</p>
+        <h3 class="portfolio-name">Learnly</h3>
+        <p class="portfolio-result">3x increase in user engagement</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-cta">
+  <h2 class="services-cta-title">LET'S BUILD<br>TOGETHER</h2>
+  <p>Tell us what you're building. We'll tell you how to do it better, faster, and smarter.</p>
+  <a href="contact.html" class="btn-primary">Start a Project</a>
+</section>
+<footer>
+  <span class="footer-logo">QB KART</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 QB KART</span>
+</footer>
+
+</script>
+<script>
+
+const authArea = document.getElementById("auth-area");
+
+const user = localStorage.getItem("user");
+const token = localStorage.getItem("token");
+
+if(user && token){
+  authArea.innerHTML = `
+  <a href="#" onclick="logout()">${user}</a>
+  `;
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  localStorage.removeItem("token");
+  location.reload();
+}
+
+}
+
+</script>
+</body>
+</html>

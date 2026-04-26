@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — QB KART</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #255649;
+    --white: #f5f5f0;
+    --light-gray: #01010100;
+    --gray: rgba(245,245,240,0.4);
+    --accent: #f5f5f0;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #000;
+    z-index: 1000;
+  }
+  nav { 
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 60px;
+    background: transparent;
+    backdrop-filter: blur(5px);
+    background-color: #0a0a0a;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 85px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links {  
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a.active { opacity: 1; }
+
+  /* Page Header */
+  .page-header {
+    padding: 200px 60px 120px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .page-header-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(255,255,255,0.04) 0%, transparent 70%);
+  }
+  .page-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 12vw, 180px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .page-title .outline { -webkit-text-stroke: 1px var(--white); color: transparent; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Login Container */
+  .login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 60px;
+    min-height: 60vh;
+  }
+
+  .login-form-wrapper {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .login-form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 0.05em;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 32px 0;
+    position: relative;
+  }
+
+  .form-group::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 0; height: 1px;
+    background: var(--white);
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .form-group:focus-within::after { width: 100%; }
+
+  label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+
+  .form-group:focus-within label { color: var(--white); }
+
+  input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 300;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  input::placeholder { color: rgba(245,245,240,0.2); }
+
+  .form-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 48px;
+  }
+
+  .btn-submit {
+    padding: 18px 56px;
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .btn-submit::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--black);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .btn-submit:hover::before { transform: translateX(0); }
+
+  .btn-submit span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-submit:hover {
+    color: var(--white);
+  }
+
+  .login-footer-text {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 13px;
+    color: rgba(245,245,240,0.5);
+  }
+
+  .login-footer-text a {
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    transition: border-color 0.2s;
+  }
+
+  .login-footer-text a:hover {
+    border-color: var(--white);
+  }
+
+  .error-message {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+  }
+
+  footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.15em; }
+  .footer-links { display: flex; gap: 40px; list-style: none; }
+  .footer-links a { color: var(--gray); text-decoration: none; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gray); }
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="nav-logo">QB KART</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li id="auth-area">
+      <a href="login.html" class="active">Login</a>
+    </li>
+  </ul>
+</nav>
+</header>
+
+<section class="page-header">
+  <div class="page-header-bg"></div>
+  <p class="page-tag">Secure Access</p>
+  <h1 class="page-title">
+    LOG<br>
+    <span class="outline">IN</span>
+  </h1>
+</section>
+
+<div class="login-container">
+  <div class="login-form-wrapper">
+    <h2 class="login-form-title">Welcome Back</h2>
+    
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+        <span class="error-message" id="usernameError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <span class="error-message" id="passwordError"></span>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn-submit"><span>Sign In</span></button>
+      </div>
+    </form>
+
+    <div class="login-footer-text">
+      Don't have an account? <a href="signup.html">Create one</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">QB KART</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 QB KART</span>
+</footer>
+
+<script>
+  const authArea = document.getElementById("auth-area");
+  const user = localStorage.getItem("user");
+  const token = localStorage.getItem("token");
+
+  if(user && token){
+    authArea.innerHTML = `
+    <a href="#" onclick="logout()">${user}</a>
+    `;
+  }
+
+  function logout(){
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    location.reload();
+  }
+
+  // Login form handler
+  const loginForm = document.getElementById('loginForm');
+  loginForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitButton = this.querySelector('button[type="submit"]');
+    const originalText = submitButton.innerHTML;
+    submitButton.innerHTML = '<span>Signing In...</span>';
+    submitButton.disabled = true;
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    // Clear previous error messages
+    document.getElementById('usernameError').style.display = 'none';
+    document.getElementById('passwordError').style.display = 'none';
+
+    let hasError = false;
+
+    // Validation
+    if (!username) {
+      document.getElementById('usernameError').textContent = 'Username/Email is required';
+      document.getElementById('usernameError').style.display = 'block';
+      hasError = true;
+    }
+
+    if (!password) {
+      document.getElementById('passwordError').textContent = 'Password is required';
+      document.getElementById('passwordError').style.display = 'block';
+      hasError = true;
+    }
+
+    if (!hasError) {
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Store token and user data
+          localStorage.setItem('token', result.token);
+          localStorage.setItem('user', result.user.username);
+          alert('Login successful! Welcome ' + result.user.username);
+          window.location.href = 'index.html';
+        } else {
+          alert(result.message || 'Login failed. Please check your credentials.');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        alert('Network error. Please check your connection and try again.');
+      }
+    }
+
+    submitButton.innerHTML = originalText;
+    submitButton.disabled = false;
+  });
+</script>
+
+</body>
+</html>

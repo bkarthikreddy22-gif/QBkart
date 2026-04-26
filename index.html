@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QB KART</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { 
+    --black: #255649;
+    --white: #f5f5f0;
+    --light-gray: #01010100;
+    --gray: rgba(245,245,240,0.4);
+    --accent: #f5f5f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Nav */
+  header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #000;
+    z-index: 1000;
+  }
+  nav { 
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 60px;
+    background: transparent;
+    backdrop-filter: blur(5px);
+    background-color: #0a0a0a;
+  
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 85px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links {  
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* Hero */
+  .hero {
+    padding-top: 90px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 70% 40%, rgba(255,255,255,0.04) 0%, transparent 70%),
+      var(--black);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(80px); }
+  }
+
+  .hero-number {
+    position: absolute;
+    top: 140px; right: 60px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+    writing-mode: vertical-rl;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    margin-top:80px;
+    font-size: clamp(80px, 16vw, 150px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title .outline {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 70px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .hero-desc {
+    max-width: 420px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.6);
+    text-align: center;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 18px 48px;
+    border: 1px solid var(--white);
+    color: var(--black);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--white);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 18px 48px;
+    border: 1px solid rgba(245,245,240,0.3);
+    color: var(--white);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--white); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--white));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+  .scroll-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item {
+    padding: 48px 60px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* Features */
+  .section { padding: 140px 60px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 80px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+  .feature-card {
+    background: var(--black);
+    padding: 64px 48px;
+    transition: background 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--white);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .feature-card:hover::before { transform: translateY(0); }
+  .feature-card:hover .feature-num,
+  .feature-card:hover .feature-title,
+  .feature-card:hover .feature-desc { color: var(--black); }
+
+  .feature-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+    transition: color 0.3s;
+  }
+  .feature-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+    transition: color 0.3s;
+  }
+  .feature-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(245,245,240,0.5);
+    position: relative; z-index: 1;
+    transition: color 0.3s;
+  }
+  .feature-card:hover .feature-desc { color: rgba(10,10,10,0.7); }
+
+  /* Marquee */
+  .marquee-section {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 28px 0;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 80px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    flex-shrink: 0;
+  }
+  .marquee-dot { width: 6px; height: 6px; background: var(--black); border-radius: 50%; flex-shrink: 0; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 160px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'START';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40vw;
+    color: rgba(255,255,255,0.02);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 120px);
+    line-height: 0.9;
+    margin-bottom: 40px;
+  }
+  .cta-desc {
+    font-size: 16px;
+    color: rgba(245,245,240,0.5);
+    margin-bottom: 60px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.15em;
+  }
+  .footer-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .footer-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+  }
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a href="index.html" class="nav-logo">QB KART</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li id="auth-area">
+      <a href="login.html">Login</a>
+    </li>
+  </ul>
+</nav>
+</header>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">EST. 2012 — QB KART</div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+         BUILD<br>
+      <span class="outline">   BEYOND</span><br>
+         LIMITS
+    </h1>
+    
+    <div class="hero-sub">
+      <p class="hero-desc">
+        We engineer intelligent software systems that transform how businesses operate — from concept to deployment, with precision and speed.
+      </p>
+      <div class="hero-cta">
+        <a href="services.html" class="btn-primary">View Services</a>
+        <a href="contact.html" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+  </div><br>
+
+
+
+
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">200+</span>
+    <span class="stat-label">Projects Delivered</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">98%</span>
+    <span class="stat-label">Client Satisfaction</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">50+</span>
+    <span class="stat-label">Expert Engineers</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">12</span>
+    <span class="stat-label">Years of Excellence</span>
+  </div>
+</div>
+
+
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Web Development <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Web Designing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Graphic Designing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">UI/UX Designing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mobile App Development <span class="marquee-dot"></span></div>
+    <div class="marquee-item">ERP Implementation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">IOT <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Testing Services <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Video Editing <span class="marquee-dot"></span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item">Web Development <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Web Designing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Graphic Designing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">UI/UX Designing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mobile App Development <span class="marquee-dot"></span></div>
+    <div class="marquee-item">ERP Implementation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">IOT <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Testing Services <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Video Editing <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <h2 class="cta-title">READY TO<br>BUILD?</h2>
+  <p class="cta-desc">Let's turn your vision into a product that performs. Talk to our team and start building today.</p>
+  <div class="cta-buttons">
+    <a href="contact.html" class="btn-primary">Start a Project</a>
+    <a href="about.html" class="btn-secondary">Learn About Us</a>
+  </div>
+</section>
+<footer>
+  <span class="footer-logo">QB KART</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 QB KART</span>
+</footer>
+<script>
+  // Parallax on hero grid
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    document.querySelector('.hero-grid').style.transform = `translateY(${y * 0.3}px)`;
+    document.querySelector('.hero-number').style.transform = `translateY(${y * 0.2}px)`;
+  });
+</script>
+<script>
+
+const authArea = document.getElementById("auth-area");
+
+const user = localStorage.getItem("user");
+const token = localStorage.getItem("token");
+
+if(user && token){
+  authArea.innerHTML = `
+  <a href="#" onclick="logout()">${user}</a>
+  `;
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  localStorage.removeItem("token");
+  location.reload();
+}
+
+</script>
+</body>
+</html>
